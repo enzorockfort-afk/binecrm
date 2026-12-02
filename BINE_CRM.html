@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BINE CRM</title>
+<style>
+:root{--bg:#0a0a0b;--c:#151517;--c2:#1d1d20;--l:#2a2a2f;--t:#f3f3f4;--m:#9b9ba3;--a:#8b1e3f;--a2:#b02a52;--g:#3ecf8e;--r:#ff5d73}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.shell{display:flex;min-height:100vh}
+nav{width:220px;background:var(--c);border-right:1px solid var(--l);padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.logo{font-weight:800;letter-spacing:3px;font-size:18px;padding:4px 10px 18px}.logo b{color:var(--a2)}
+nav a{padding:10px 12px;border-radius:10px;color:var(--m);cursor:pointer}nav a.on{background:var(--a);color:#fff}nav a:hover:not(.on){background:var(--c2)}
+main{flex:1;padding:24px;max-width:1200px;min-width:0}h1{margin:0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:16px;margin-bottom:16px}.grid .card{margin:0}
+.k{color:var(--m);font-size:12px}.v{font-size:22px;font-weight:700;margin-top:6px}
+.pos{color:var(--g)}.neg{color:var(--r)}.mut{color:var(--m)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}
+th{color:var(--m);font-weight:500;text-align:left;font-size:12px}th,td{padding:10px 8px;border-bottom:1px solid var(--l);vertical-align:top}
+button{font:inherit;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--c2);color:var(--t);border:1px solid var(--l)}
+button.pri{background:var(--a);border-color:var(--a)}button.pri:hover{background:var(--a2)}button.sm{padding:3px 9px;font-size:12px}button.dg{color:var(--r)}
+input,select,textarea{width:100%;font:inherit;background:var(--bg);color:var(--t);border:1px solid var(--l);border-radius:10px;padding:10px;margin-top:4px}
+input:focus,select:focus,button:focus-visible{outline:0;border-color:var(--a2)}select.st{width:auto;padding:4px 6px;margin:0;font-size:12px}
+label{display:block;margin-bottom:10px;color:var(--m);font-size:12px}
+#modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:12px}#modal.on{display:flex}
+.box{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto}.box h3{margin:0 0 14px}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--c2);color:var(--m);display:inline-block;margin:0 4px 2px 0}.tag.a{background:#8b1e3f33;color:#e58aa3}
+.auth{max-width:380px;margin:10vh auto;padding:24px}.auth .logo{text-align:center;font-size:26px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--c2);border:1px solid var(--l);padding:10px 16px;border-radius:10px;z-index:30;display:none;max-width:90vw}#toast.e{border-color:var(--r)}
+textarea{min-height:200px;font:12px monospace}a{color:#e58aa3}
+@media(max-width:800px){.shell{display:block}nav{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;overflow-x:auto;padding:6px;z-index:10;border-top:1px solid var(--l);border-right:0}.logo{display:none}nav a{white-space:nowrap;padding:9px 11px;font-size:13px}main{padding:14px 12px 90px}}
+body{background:radial-gradient(900px 500px at 85% -10%,#8b1e3f40,transparent),var(--bg)}
+.card{background:linear-gradient(180deg,#19191c,#131315);box-shadow:0 10px 30px #0007}
+.grid .card{position:relative;overflow:hidden}.grid .card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--a2),var(--a))}
+.v{font-size:25px;letter-spacing:-.5px}h1{font-size:26px;letter-spacing:-.5px}
+nav{background:linear-gradient(180deg,#171719,#101012)}nav a{display:flex;gap:10px;align-items:center;transition:.15s}nav a i{font-style:normal;width:20px;text-align:center}
+nav a.on{background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 6px 18px #8b1e3f66}
+tr:hover td{background:#ffffff07}button{transition:.15s}button:hover{border-color:var(--a2)}button.pri{background:linear-gradient(135deg,var(--a),var(--a2))}
+.qs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.srch{width:240px;margin:0}
+.al{display:block;padding:8px 12px;border-radius:10px;background:#8b1e3f22;margin-top:6px;border:1px solid #8b1e3f55}
+.fab{position:fixed;right:22px;bottom:26px;width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;z-index:15;box-shadow:0 10px 28px #8b1e3f99;background:linear-gradient(135deg,var(--a),var(--a2));border:0}
+@media(max-width:800px){.fab{bottom:78px}.srch{width:100%}nav a{flex-direction:column;gap:2px;font-size:11px}}
+</style></head><body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SQL=`create extension if not exists pgcrypto;
+create table if not exists bine_transactions(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users on delete cascade,type text not null,category text,amount numeric not null,description text,date date not null default current_date,ref_id uuid,created_at timestamptz default now());
+create table if not exists bine_products(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users on delete cascade,name text not null,brand text,buy_price numeric default 0,sell_price numeric default 0,sizes jsonb default '{}',colors jsonb default '{}',total_qty int default 0,created_at timestamptz default now());
+create table if not exists bine_orders_stock(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users on delete cascade,client text,telegram text,pid uuid,product text,size text,color text,qty int default 1,buy_price numeric default 0,sell_price numeric default 0,date date default current_date,status text default 'новый',created_at timestamptz default now());
+create table if not exists bine_orders_preorder(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users on delete cascade,client text,telegram text,link text,product text,size text,color text,buy_price numeric default 0,sell_price numeric default 0,prepaid numeric default 0,date date default current_date,eta date,status text default 'новый',created_at timestamptz default now());
+create table if not exists bine_month_settings(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users on delete cascade,month text not null,start_budget numeric default 0,unique(user_id,month));
+grant usage on schema public to authenticated;
+grant select,insert,update,delete on bine_transactions,bine_products,bine_orders_stock,bine_orders_preorder,bine_month_settings to authenticated;
+do $$ declare t text; begin foreach t in array array['bine_transactions','bine_products','bine_orders_stock','bine_orders_preorder','bine_month_settings'] loop execute format('alter table %I enable row level security',t); execute format('drop policy if exists own on %I',t); execute format('create policy own on %I for all using (user_id=auth.uid()) with check (user_id=auth.uid())',t); end loop; end $$;`;
+const $=s=>document.querySelector(s),T={tx:'bine_transactions',pr:'bine_products',os:'bine_orders_stock',op:'bine_orders_preorder',ms:'bine_month_settings'};
+const p2=x=>String(x).padStart(2,'0'),ym=d=>d.getFullYear()+'-'+p2(d.getMonth()+1),today=()=>{const d=new Date();return ym(d)+'-'+p2(d.getDate())};
+let q='',sb,U,S={tx:[],pr:[],os:[],op:[],ms:[]},page='dash',month=ym(new Date()),cur=localStorage.bineCur||'лей';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>+v||0,money=v=>n(v).toLocaleString('ru-RU',{maximumFractionDigits:2})+' '+cur,sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const parse=s=>Object.fromEntries(s.split(',').map(x=>x.split(':').map(y=>y.trim())).filter(a=>a[0]).map(a=>[a[0],Math.max(0,parseInt(a[1])||0)]));
+const fmt=o=>typeof o=='string'?o:Object.entries(o||{}).map(([k,v])=>k+':'+v).join(', '),tot=o=>sum(Object.values(o||{}),x=>x);
+const O=a=>a.map(x=>x+'|'+x),SOS=['новый','оплачен','выдан','отменён'],SOP=['новый','заказан','в пути','прибыл','выдан','отменён'];
+const byDate=a=>a.slice().sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.created_at||'').localeCompare(x.created_at||''));
+const live=o=>!!(o&&o.pid&&o.status!='отменён'),inM=(d,m)=>(d||'').startsWith(m),AUTO=['выдан','отменён'];
+let tt;function toast(m,e){const t=$('#toast');t.textContent=m;t.className=e?'e':'';t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4500)}
+const close=()=>{$('#modal').className='';$('#modal').innerHTML=''};
+
+async function save(k,row,id){const r=id?await sb.from(T[k]).update(row).eq('id',id).select().single():await sb.from(T[k]).insert(row).select().single();
+ if(r.error)throw r.error;const a=S[k];if(id){const i=a.findIndex(x=>x.id==id);a[i]=r.data}else a.unshift(r.data);return r.data}
+async function del(k,id){const r=await sb.from(T[k]).delete().eq('id',id);if(r.error)throw r.error;S[k]=S[k].filter(x=>x.id!=id)}
+const ci=(o,s)=>Object.keys(o||{}).find(x=>x.toLowerCase()==String(s||'').trim().toLowerCase());
+async function adj(pid,size,color,q,sign){const p=S.pr.find(x=>x.id==pid);if(!p)return;const sz={...p.sizes},cl={...p.colors},a=ci(sz,size),b=ci(cl,color);
+ if(a)sz[a]=Math.max(0,sz[a]+sign*q);if(b)cl[b]=Math.max(0,cl[b]+sign*q);await save('pr',{sizes:sz,colors:cl,total_qty:Math.max(0,n(p.total_qty)+sign*q)},p.id)}
+const recv=(o,k)=>o.status=='отменён'?0:k=='os'?(['оплачен','выдан'].includes(o.status)?n(o.sell_price)*n(o.qty):0):(o.status=='выдан'?n(o.sell_price):n(o.prepaid));
+async function sync(o,k){const amt=recv(o,k),ex=S.tx.find(t=>t.ref_id==o.id);
+ const row={type:'income',category:k=='op'&&o.status!='выдан'?'Предоплата':'Продажа',amount:amt,description:'Заказ: '+o.client+' — '+o.product,date:o.date,ref_id:o.id};
+ if(amt>0)await save('tx',row,ex&&ex.id);else if(ex)await del('tx',ex.id)}
+async function saveOrder(k,d,old){
+ d.date=d.date||today();
+ if(k=='os'){const p=S.pr.find(x=>x.id==d.pid);d.pid=d.pid||null;if(!d.product&&!p)throw Error('Укажите товар');
+  d.product=d.product||p.name;if(p){d.buy_price??=p.buy_price;d.sell_price??=p.sell_price}d.buy_price??=0;d.sell_price??=0;d.qty=Math.max(1,Math.round(d.qty||1));
+  if(live(d)){const av=n(p&&p.total_qty)+(live(old)&&old.pid==d.pid?n(old.qty):0);if(d.qty>av)throw Error('На складе только '+av+' шт.')}
+  if(live(old))await adj(old.pid,old.size,old.color,n(old.qty),1);if(live(d))await adj(d.pid,d.size,d.color,d.qty,-1);
+  await sync(await save('os',d,old&&old.id),'os')}
+ else{if(!d.product)throw Error('Укажите название товара');d.buy_price??=0;d.sell_price??=0;d.prepaid??=Math.round(d.sell_price/2);d.eta=d.eta||null;
+  await sync(await save('op',d,old&&old.id),'op')}}
+async function remove(k,id){const o=S[k].find(x=>x.id==id);if(k=='os'&&live(o))await adj(o.pid,o.size,o.color,n(o.qty),1);
+ if(k=='os'||k=='op'){const t=S.tx.find(t=>t.ref_id==id);if(t)await del('tx',t.id)}await del(k,id);render()}
+
+const F={
+ tx:()=>[{k:'type',l:'Тип',t:'sel',o:['income|Доход','expense|Расход'],d:'expense'},{k:'category',l:'Категория',dl:['Закупка товара','Доставка','Упаковка','Реклама','Аренда','Продажа','Начальный бюджет','Прочее'],r:1},{k:'amount',l:'Сумма',t:'num',r:1},{k:'date',l:'Дата',t:'date',d:today(),r:1},{k:'description',l:'Описание'}],
+ pr:()=>[{k:'name',l:'Название',r:1},{k:'brand',l:'Бренд'},{k:'buy_price',l:'Закупочная цена (за ед.)',t:'num',r:1},{k:'sell_price',l:'Продажная цена (пусто = закупка × 1.5)',t:'num'},{k:'sizes',l:'Размеры и количество',t:'kv',p:'S:3, M:5, L:2'},{k:'colors',l:'Цвета и количество',t:'kv',p:'Чёрный:4, Белый:4'},{k:'total_qty',l:'Общее количество (если нет размеров и цветов)',t:'num'}],
+ os:()=>[{k:'client',l:'Имя клиента',r:1},{k:'telegram',l:'Telegram',p:'@username'},{k:'pid',l:'Товар со склада',t:'sel',o:['|— не со склада —',...S.pr.map(p=>p.id+'|'+p.name+(p.brand?' ('+p.brand+')':''))]},{k:'product',l:'Название товара (если не выбран со склада)'},{k:'size',l:'Размер'},{k:'color',l:'Цвет'},{k:'qty',l:'Количество',t:'num',d:1,r:1},{k:'buy_price',l:'Закупочная цена (за ед.)',t:'num'},{k:'sell_price',l:'Продажная цена (за ед.)',t:'num'},{k:'date',l:'Дата заказа',t:'date',d:today()},{k:'status',l:'Статус',t:'sel',o:O(SOS)}],
+ op:()=>[{k:'client',l:'Имя клиента',r:1},{k:'telegram',l:'Telegram',p:'@username'},{k:'link',l:'Ссылка на товар',p:'https://'},{k:'product',l:'Название',r:1},{k:'size',l:'Размер'},{k:'color',l:'Цвет'},{k:'buy_price',l:'Закупочная цена',t:'num',r:1},{k:'sell_price',l:'Продажная цена',t:'num',r:1},{k:'prepaid',l:'Предоплата (пусто = 50%)',t:'num'},{k:'date',l:'Дата заказа',t:'date',d:today()},{k:'eta',l:'Примерная дата доставки',t:'date'},{k:'status',l:'Статус',t:'sel',o:O(SOP)}]};
+
+function form(title,fields,v,cb){const m=$('#modal');
+ m.innerHTML=`<form class=box><h3>${title}</h3>${fields.map(f=>{let val=v[f.k]??f.d??'';if(f.t=='kv')val=fmt(val);
+ const i=f.t=='sel'?`<select name="${f.k}">${f.o.map(o=>{const j=o.indexOf('|'),a=o.slice(0,j),b=o.slice(j+1);return`<option value="${esc(a)}"${a==val?' selected':''}>${esc(b)}</option>`}).join('')}</select>`
+ :`<input name="${f.k}" type="${f.t=='num'?'number':f.t=='date'?'date':'text'}" ${f.t=='num'?'step=any min=0':''} value="${esc(val)}" placeholder="${esc(f.p||'')}" ${f.dl?`list="dl_${f.k}"`:''} ${f.r?'required':''}>${f.dl?`<datalist id="dl_${f.k}">${f.dl.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`;
+ return`<label>${f.l}${i}</label>`}).join('')}<div class=row><button type=button data-act=close>Отмена</button><button class=pri>Сохранить</button></div></form>`;
+ m.className='on';
+ m.querySelector('form').onsubmit=async e=>{e.preventDefault();const d={};fields.forEach(f=>{const x=e.target[f.k].value;d[f.k]=f.t=='num'?(x===''?null:+x):f.t=='kv'?parse(x):x.trim()});
+  try{await cb(d);close();render()}catch(err){toast(err.message||String(err),1)}}}
+function openForm(k,o0,dup){const o=dup?null:o0;const t={tx:'операцию',pr:'товар',os:'заказ из наличия',op:'заказ под заказ'}[k];
+ form((o?'Изменить: ':'Добавить: ')+t,F[k](),o0||{},async d=>{
+  if(k=='tx'){if(!(d.amount>0))throw Error('Сумма должна быть больше 0');await save('tx',d,o&&o.id)}
+  else if(k=='pr'){d.total_qty=tot(d.sizes)||tot(d.colors)||d.total_qty||0;d.buy_price??=0;d.sell_price??=Math.round(n(d.buy_price)*1.5);await save('pr',d,o&&o.id)}
+  else await saveOrder(k,d,o)})}
+
+const card=(k,v,c='')=>`<div class=card><div class=k>${k}</div><div class="v ${c}">${v}</div></div>`;
+const head=(t,b)=>`<div class=bar><h1>${t}</h1>${b||''}</div>`,addBtn=(k,l)=>srch()+`<button class=pri data-act=add data-k=${k}>+ ${l}</button>`;
+const acts=(k,o)=>`<td style="white-space:nowrap">${k=='pr'?`<button class="sm pri" data-act=sell data-id=${o.id}>Продать</button> `:''}${k=='os'||k=='op'?`<button class=sm data-act=msg data-k=${k} data-id=${o.id} title="Скопировать сообщение клиенту">✉</button> `:''}${k!='tx'?`<button class=sm data-act=dup data-k=${k} data-id=${o.id} title="Дублировать">⧉</button> `:''}<button class=sm data-act=edit data-k=${k} data-id=${o.id}>Изм.</button> <button class="sm dg" data-act=del data-k=${k} data-id=${o.id}>✕</button></td>`;
+const tbl=(h,rows)=>rows.length?`<div class=tw><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`:'<p class=mut>Пока пусто — добавьте первую запись.</p>';
+const tg=t=>t?`<a href="https://t.me/${encodeURIComponent(String(t).replace(/^@/,''))}" target=_blank rel=noopener>${esc(t)}</a>`:'';
+const stSel=(k,o,L)=>`<select class=st style="border-color:${SC[o.status]||'#2a2a2f'}" data-act=st data-k=${k} data-id=${o.id}>${L.map(s=>`<option${s==o.status?' selected':''}>${s}</option>`).join('')}</select>`;
+const pf=v=>`<span class="${v<0?'neg':'pos'}">${money(v)}</span>`;
+function mstat(m){const t=S.tx.filter(x=>inM(x.date,m)),inc=sum(t.filter(x=>x.type=='income'),x=>n(x.amount)),ex=t.filter(x=>x.type=='expense'),exp=sum(ex,x=>n(x.amount)),pur=sum(ex.filter(x=>x.category=='Закупка товара'),x=>n(x.amount)),
+ so=S.os.filter(o=>inM(o.date,m)&&o.status=='выдан'),po=S.op.filter(o=>inM(o.date,m)&&o.status=='выдан'),extra=exp-pur,
+ sales=sum(so,o=>n(o.sell_price)*n(o.qty))+sum(po,o=>n(o.sell_price)),profit=sum(so,o=>(n(o.sell_price)-n(o.buy_price))*n(o.qty))+sum(po,o=>n(o.sell_price)-n(o.buy_price)),
+ cnt=S.os.filter(o=>inM(o.date,m)&&o.status!='отменён').length+S.op.filter(o=>inM(o.date,m)&&o.status!='отменён').length,start=n((S.ms.find(x=>x.month==m)||{}).start_budget);
+ return{inc,exp,pur,extra,sales,profit,net:profit-extra,cnt,start,left:start+inc-exp}}
+const stockVal=()=>sum(S.pr,p=>n(p.buy_price)*n(p.total_qty));
+function txTable(rows,withActs){return tbl(['Дата','Категория','Описание','Сумма',...(withActs?['']:[])],rows.map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.category)}</td><td>${esc(t.description)}${t.ref_id?' <span class="tag a">авто из заказа</span>':''}</td><td class="${t.type=='income'?'pos':'neg'}">${t.type=='income'?'+':'−'}${money(t.amount)}</td>${withActs?(t.ref_id?'<td></td>':acts('tx',t)):''}</tr>`))}
+function chart(){const ms=[];for(let i=5;i>=0;i--)ms.push(ym(new Date(new Date().getFullYear(),new Date().getMonth()-i,1)));
+ const v=ms.map(m=>{const s=mstat(m);return{m,i:s.inc,e:s.exp}}),mx=Math.max(1,...v.flatMap(x=>[x.i,x.e]));
+ return`<svg viewBox="0 0 600 215" style="width:100%;max-height:260px">${v.map((x,j)=>{const X=24+j*95,hi=x.i/mx*165,he=x.e/mx*165;return`<rect x="${X}" y="${185-hi}" width="34" height="${hi}" rx="4" fill="#b02a52"/><rect x="${X+38}" y="${185-he}" width="34" height="${he}" rx="4" fill="#5a5a62"/><text x="${X+36}" y="205" text-anchor="middle" fill="#9b9ba3" font-size="12">${x.m.slice(5)}.${x.m.slice(2,4)}</text>`}).join('')}</svg><div class=mut><span class=tag style="background:#b02a52;color:#fff">Доходы</span><span class=tag style="background:#5a5a62;color:#fff">Расходы</span></div>`}
+
+const V={
+ dash(){const s=mstat(ym(new Date())),bal=sum(S.tx,t=>(t.type=='income'?1:-1)*n(t.amount)),qty=sum(S.pr,p=>n(p.total_qty)),act=S.os.concat(S.op).filter(o=>!AUTO.includes(o.status)).length;
+  return head('Обзор')+QS+alerts()+`<div class=grid>${card('Общий баланс',money(bal),bal<0?'neg':'')}${card('Доходы за месяц',money(s.inc),'pos')}${card('Расходы за месяц',money(s.exp),'neg')}${card('Чистая прибыль за месяц',money(s.net),s.net<0?'neg':'pos')}${card('Товаров на складе',qty+' шт.')}${card('Активных заказов',act)}</div><div class=card><div class=k>Доходы и расходы за 6 месяцев</div>${chart()}</div><div class=card><div class=k style="margin-bottom:8px">Последние операции</div>${txTable(byDate(S.tx).slice(0,8))}</div>`},
+ bud(){const inc=sum(S.tx.filter(t=>t.type=='income'),t=>n(t.amount)),exp=sum(S.tx.filter(t=>t.type=='expense'),t=>n(t.amount)),cat={};
+  S.tx.filter(t=>t.type=='expense').forEach(t=>cat[t.category||'Без категории']=(cat[t.category||'Без категории']||0)+n(t.amount));
+  return head('Бюджет',addBtn('tx','Операция'))+`<div class=grid>${card('Баланс',money(inc-exp),inc-exp<0?'neg':'')}${card('Всего доходов',money(inc),'pos')}${card('Всего расходов',money(exp),'neg')}</div><div class=card><div class=k style="margin-bottom:8px">Расходы по категориям</div>${Object.entries(cat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<span class=tag>${esc(c)}: ${money(v)}</span>`).join('')||'<span class=mut>Нет расходов</span>'}</div><div class=card><div class=k style="margin-bottom:8px">История операций</div>${txTable(fl(byDate(S.tx)),1)}</div>`},
+ pr(){return head('Склад',addBtn('pr','Товар'))+`<div class=grid>${card('Всего единиц',sum(S.pr,p=>n(p.total_qty))+' шт.')}${card('Стоимость склада (закупка)',money(stockVal()))}</div><div class=card>${tbl(['Товар','Закупка','Продажа','Размеры','Цвета','Всего',''],fl(S.pr).map(p=>`<tr><td><b>${esc(p.name)}</b><div class=mut>${esc(p.brand)}</div></td><td>${money(p.buy_price)}</td><td>${money(p.sell_price)}<div class=mut>наценка ${n(p.buy_price)?Math.round((n(p.sell_price)/n(p.buy_price)-1)*100)+'%':'—'}</div></td><td>${Object.entries(p.sizes||{}).map(([k,v])=>`<span class=tag>${esc(k)}: ${v}</span>`).join('')}</td><td>${Object.entries(p.colors||{}).map(([k,v])=>`<span class=tag>${esc(k)}: ${v}</span>`).join('')}</td><td><b>${n(p.total_qty)}</b></td>${acts('pr',p)}</tr>`))}</div>`},
+ os(){return head('Заказы из наличия',addBtn('os','Заказ'))+`<div class=card>${tbl(['Клиент','Товар','Кол-во','Закупка','Продажа','Прибыль','Дата','Статус',''],fl(byDate(S.os)).map(o=>{const pr=o.status=='отменён'?0:(n(o.sell_price)-n(o.buy_price))*n(o.qty);return`<tr><td>${esc(o.client)}<div>${tg(o.telegram)}</div></td><td>${esc(o.product)}<div class=mut>${esc([o.size,o.color].filter(Boolean).join(' / '))}</div></td><td>${n(o.qty)}</td><td>${money(o.buy_price)}</td><td>${money(o.sell_price)}</td><td>${pf(pr)}</td><td>${esc(o.date)}</td><td>${stSel('os',o,SOS)}</td>${acts('os',o)}</tr>`}))}</div><p class=mut>Заказ со склада автоматически списывает остаток; оплаченный заказ попадает в бюджет как доход.</p>`},
+ op(){return head('Заказы под заказ',addBtn('op','Заказ'))+`<div class=card>${tbl(['Клиент','Товар','Закупка','Продажа','Предоплата','Остаток','Прибыль','Дата / доставка','Статус',''],fl(byDate(S.op)).map(o=>{const done=o.status=='выдан',left=o.status=='отменён'?0:done?0:n(o.sell_price)-n(o.prepaid),pr=o.status=='отменён'?0:n(o.sell_price)-n(o.buy_price);
+  return`<tr><td>${esc(o.client)}<div>${tg(o.telegram)}</div></td><td>${/^https?:\/\//i.test(o.link||'')?`<a href="${esc(o.link)}" target=_blank rel=noopener>${esc(o.product)}</a>`:esc(o.product)}<div class=mut>${esc([o.size,o.color].filter(Boolean).join(' / '))}</div></td><td>${money(o.buy_price)}</td><td>${money(o.sell_price)}</td><td>${money(o.prepaid)}</td><td>${done?'<span class=pos>оплачено</span>':money(left)}</td><td>${pf(pr)}</td><td>${esc(o.date)}<div class=mut>${esc(o.eta||'—')}</div></td><td>${stSel('op',o,SOP)}</td>${acts('op',o)}</tr>`}))}</div><p class=mut>Предоплата попадает в бюджет автоматически, при статусе «выдан» — полная сумма.</p>`},
+ mon(){const s=mstat(month);return head('Итоги месяца',`<input type=month data-act=month value="${month}" style="width:auto;margin:0">`)+`<div class=grid><div class=card><div class=k>Начальный бюджет</div><input type=number step=any data-act=start value="${s.start||''}" placeholder="0" style="font-size:18px"></div>${card('Закупки товара',money(s.pur))}${card('Продажи (выданные заказы)',money(s.sales))}${card('Дополнительные расходы',money(s.extra))}${card('Чистая прибыль',money(s.net),s.net<0?'neg':'pos')}${card('Остаток денег',money(s.left),s.left<0?'neg':'')}${card('Стоимость товаров на складе',money(stockVal()))}${card('Количество заказов',s.cnt)}</div><p class=mut>Чистая прибыль = прибыль по выданным заказам − дополнительные расходы (все расходы кроме «Закупка товара»). Остаток = начальный бюджет + доходы − расходы месяца.</p>`},
+ set(){return head('Настройки')+`<div class=card><div class=k>Аккаунт</div><p>${esc(U&&U.email)}</p><div class=row><label style="margin:0">Валюта<select data-act=cur>${['лей','₽','$','€','₴','₸'].map(c=>`<option${c==cur?' selected':''}>${c}</option>`).join('')}</select></label><span><button data-act=csv>Экспорт CSV</button> <button data-act=reset>Сменить проект Supabase</button> <button class=dg data-act=out>Выйти</button></span></div></div><div class=card><div class=k>База данных: выполните этот SQL один раз в Supabase → SQL Editor</div><p class=mut>Приложение использует таблицы bine_*. Если у вас уже есть свои таблицы, пришлите их структуру — адаптирую названия полей.</p><textarea readonly>${esc(SQL)}</textarea><p><button class=pri data-act=copy>Скопировать SQL</button></p></div>`}};
+function render(){if(!U)return;const N=[['dash','Обзор','📊'],['bud','Бюджет','💰'],['pr','Склад','📦'],['os','Из наличия','🛍'],['op','Под заказ','✈️'],['mon','Итоги','📅'],['set','Настройки','⚙️']];
+ $('#app').innerHTML=`<div class=shell><nav><div class=logo>BINE <b>CRM</b></div>${N.map(([k,l,i])=>`<a data-act=nav data-id=${k} class="${k==page?'on':''}"><i>${i}</i>${l}</a>`).join('')}</nav><main>${V[page]()}</main></div><button class=fab data-act=add data-k=${{pr:'pr',os:'os',op:'op'}[page]||'tx'} title="Добавить (N)">+</button>`}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName=='SELECT'||b.tagName=='INPUT')return;const{act,k,id}=b.dataset;
+ try{if(act=='nav'){page=id;q='';render();scrollTo(0,0)}else if(act=='close')close();
+ else if(act=='add')openForm(k,null);else if(act=='edit')openForm(k,S[k].find(x=>x.id==id));
+ else if(act=='del'){if(confirm('Удалить запись?'))await remove(k,id)}
+ else if(act=='msg'){await navigator.clipboard.writeText(msg(k,S[k].find(x=>x.id==id)));toast('Сообщение скопировано — вставьте в Telegram')}else if(act=='dup')openForm(k,S[k].find(x=>x.id==id),1);else if(act=='sell'){const p=S.pr.find(x=>x.id==id);openForm('os',{pid:p.id,product:p.name,buy_price:p.buy_price,sell_price:p.sell_price,qty:1},1)}else if(act=='csv')csv();
+ else if(act=='out')await sb.auth.signOut();
+ else if(act=='reset'){localStorage.removeItem('bineCfg');U=null;setup()}
+ else if(act=='copy'){await navigator.clipboard.writeText(SQL);toast('SQL скопирован')}
+ else if(act=='cfg'){const url=$('#cu').value.trim(),key=$('#ck').value.trim();if(!/^https:\/\//.test(url)||!key)throw Error('Введите Project URL (https://…) и anon key');localStorage.bineCfg=JSON.stringify({url,key});boot()}
+ else if(act=='in'||act=='up'){const c={email:$('#em').value.trim(),password:$('#pw').value};
+  if(!c.email||c.password.length<6)throw Error('Введите email и пароль (минимум 6 символов)');
+  const r=act=='in'?await sb.auth.signInWithPassword(c):await sb.auth.signUp(c);if(r.error)throw r.error;
+  if(r.data.session){U=r.data.user;await start()}else toast('Проверьте почту и подтвердите регистрацию, затем войдите')}
+ }catch(err){toast(err.message||String(err),1)}});
+document.addEventListener('change',async e=>{const t=e.target,a=t.dataset.act;if(!a)return;
+ try{if(a=='month'){month=t.value||month;render()}
+ else if(a=='start'){const ex=S.ms.find(x=>x.month==month);await save('ms',{month,start_budget:n(t.value),user_id:U.id},ex&&ex.id);render()}
+ else if(a=='st'){const k=t.dataset.k,o=S[k].find(x=>x.id==t.dataset.id),d={};F[k]().forEach(f=>d[f.k]=o[f.k]);d.status=t.value;await saveOrder(k,d,o);render()}
+ else if(a=='cur'){cur=t.value;localStorage.bineCur=cur;render()}
+ }catch(err){toast(err.message||String(err),1);render()}});
+
+function setup(msg){$('#app').innerHTML=`<div class="card auth"><div class=logo>BINE <b>CRM</b></div><p class=mut>${msg||'Подключите ваш проект Supabase: Project Settings → API.'}</p><label>Project URL<input id=cu placeholder="https://xxxx.supabase.co"></label><label>anon public key<input id=ck></label><button class=pri data-act=cfg style="width:100%">Подключить</button></div>`}
+function authView(){$('#app').innerHTML=`<div class="card auth"><div class=logo>BINE <b>CRM</b></div><label>Email<input id=em type=email autocomplete=email></label><label>Пароль (от 6 символов)<input id=pw type=password autocomplete=current-password></label><div class=row><button class=pri data-act=in>Войти</button><button data-act=up>Регистрация</button></div><p class=mut><a data-act=reset style="cursor:pointer">Сменить проект Supabase</a></p></div>`}
+async function start(){const errs=[];await Promise.all(Object.keys(T).map(async k=>{const r=await sb.from(T[k]).select('*');if(r.error)errs.push(T[k]+': '+r.error.message);else S[k]=r.data}));
+ if(errs.length){page='set';render();toast('Не удалось загрузить таблицы. Выполните SQL из «Настроек». '+errs[0],1)}else{page='dash';render()}}
+async function boot(){const c=JSON.parse(localStorage.bineCfg||'null');if(!c)return setup();
+ if(!window.supabase)return setup('Не загрузилась библиотека Supabase — проверьте интернет и обновите страницу.');
+ sb=supabase.createClient(c.url,c.key);const{data}=await sb.auth.getSession();
+ sb.auth.onAuthStateChange((ev)=>{if(ev=='SIGNED_OUT'){U=null;S={tx:[],pr:[],os:[],op:[],ms:[]};authView()}});
+ if(data.session){U=data.session.user;await start()}else authView()}
+const QS='<div class=qs><button class=pri data-act=add data-k=os>+ Продажа из наличия</button><button data-act=add data-k=op>+ Под заказ</button><button data-act=add data-k=tx>+ Доход / расход</button><button data-act=add data-k=pr>+ Товар</button></div><p class=mut style="margin:-6px 0 14px">Горячая клавиша: N — добавить запись на текущей странице.</p>';
+const fl=a=>q?a.filter(o=>JSON.stringify(o).toLowerCase().includes(q.toLowerCase())):a;
+const srch=()=>`<input class=srch data-act=q placeholder="🔍 Поиск…" value="${esc(q)}">`;
+const SC={новый:'#9b9ba3',оплачен:'#3ecf8e',выдан:'#3ecf8e',отменён:'#ff5d73',заказан:'#e0a43a','в пути':'#4aa3ff',прибыл:'#b02a52'};
+function alerts(){const a=[];S.pr.filter(p=>n(p.total_qty)<=2).forEach(p=>a.push('⚠️ Мало на складе: '+esc(p.name)+' — '+n(p.total_qty)+' шт.'));
+ S.op.filter(o=>o.status=='прибыл').forEach(o=>a.push('📦 Прибыл, ждёт выдачи: '+esc(o.product)+' → '+esc(o.client)));
+ S.op.filter(o=>o.eta&&o.eta<today()&&!['прибыл','выдан','отменён'].includes(o.status)).forEach(o=>a.push('⏰ Доставка задерживается: '+esc(o.product)+' (ожидали '+esc(o.eta)+')'));
+ S.os.filter(o=>o.status=='оплачен').forEach(o=>a.push('🤝 Оплачен, не выдан: '+esc(o.product)+' → '+esc(o.client)));
+ return a.length?`<div class=card><div class=k>Требует внимания</div>${a.map(x=>`<span class=al>${x}</span>`).join('')}</div>`:''}
+function msg(k,o){const L=n(o.sell_price)-n(o.prepaid),s=[o.size,o.color].filter(Boolean).join(', '),p=o.product+(s?' ('+s+')':''),c=o.client,m=money(n(o.sell_price)*(k=='os'?n(o.qty):1)),th=`${c}, спасибо за покупку! Буду рад отзыву 🖤`,x=`${c}, заказ отменён.`;
+ const M={os:{новый:`Привет, ${c}! Ваш заказ: ${p}. Сумма: ${m}. Подтверждаете?`,оплачен:`${c}, оплату получил, спасибо! Готовлю ${p} к выдаче.`,выдан:th,отменён:x},
+ op:{новый:`Привет, ${c}! Оформляем ${p}. Цена ${m}, предоплата ${money(o.prepaid)}. Доставка ориентировочно ${o.eta||'уточню'}.`,заказан:`${c}, заказал ${p}, ждём отправки.`,'в пути':`${c}, ${p} уже в пути! Ориентировочно ${o.eta||'скоро'}.`,прибыл:`${c}, ${p} прибыл! Остаток к оплате: ${money(L)}. Когда удобно забрать?`,выдан:th,отменён:x}};
+ return M[k][o.status]||''}
+function csv(){const out=Object.keys(T).map(k=>{const r=S[k];if(!r.length)return'';const h=Object.keys(r[0]);return'## '+T[k]+'\n'+[h.join(','),...r.map(x=>h.map(c=>'"'+String(typeof x[c]=='object'?JSON.stringify(x[c]):x[c]??'').replace(/"/g,'""')+'"').join(','))].join('\n')}).join('\n\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/csv'}));a.download='BINE_CRM_'+today()+'.csv';a.click()}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')close();if(e.key=='n'&&U&&!e.ctrlKey&&!e.metaKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!$('#modal.on'))openForm({pr:'pr',os:'os',op:'op'}[page]||'tx')});
+document.addEventListener('input',e=>{if(e.target.dataset.act!='q')return;q=e.target.value;render();const i=$('.srch');if(i){i.focus();i.setSelectionRange(99,99)}});
+boot();
+</script></body></html>
